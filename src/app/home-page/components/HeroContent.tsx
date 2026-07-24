@@ -7,7 +7,7 @@ export default function HeroContent() {
         <div
         style={{
             position: 'absolute',
-            top: '12%',
+            top: 'var(--hero-top)',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 20,
@@ -18,7 +18,7 @@ export default function HeroContent() {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 'clamp(0.6rem, 1.5vh, 1rem)',
+            gap: 'var(--hero-gap)',
         }}
         >
         {/* App name */}
@@ -89,7 +89,7 @@ export default function HeroContent() {
             flexDirection: 'column',
             alignItems: 'center',
             gap: '0.75rem',
-            marginTop: '0.25rem',
+            marginTop: 'var(--hero-cta-margin)',
             }}
         >
             <Link href="/scan-page">

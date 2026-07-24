@@ -64,7 +64,7 @@ export default function BottomNav({ activePage }: BottomNavProps) {
         className="glass-nav"
         style={{
             position: 'absolute',
-            bottom: '1rem',
+            bottom: 'var(--nav-bottom)',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 50,
@@ -73,7 +73,7 @@ export default function BottomNav({ activePage }: BottomNavProps) {
             display: 'flex',
             alignItems: 'center',
             gap: '0.25rem',
-            width: 'clamp(220px, 70vw, 340px)',
+            width: 'var(--nav-width)',
             justifyContent: 'space-around',
         }}
         >

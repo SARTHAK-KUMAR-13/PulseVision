@@ -28,11 +28,12 @@ export default function SceneBackground() {
         <div
             style={{
             position: 'absolute',
-            bottom: '10%',
+            bottom: 'var(--rabbit-bottom)',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 10,
-            width: 'clamp(100px, 18vw, 200px)',
+            width: 'var(--rabbit-width)',
+            maxWidth: 'clamp(68px, 20vh, 200px)',
             pointerEvents: 'none',
             }}
         >

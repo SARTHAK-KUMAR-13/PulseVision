@@ -76,7 +76,7 @@ export default function ScanInterface() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: 'clamp(5rem, 12vh, 7rem) clamp(1rem, 4vw, 2rem) clamp(1.5rem, 4vh, 2.5rem)',
+            padding: 'var(--scan-pad-top) var(--scan-pad-side) var(--scan-pad-bottom)',
         }}
         >
         {/* Camera viewfinder */}
@@ -85,13 +85,13 @@ export default function ScanInterface() {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 'clamp(0.75rem, 2vh, 1.25rem)',
+            gap: 'var(--scan-gap)',
             flex: 1,
             justifyContent: 'center',
             }}
         >
             {/* Viewfinder circle */}
-            <div style={{ position: 'relative', width: 'clamp(160px, 35vw, 220px)', height: 'clamp(160px, 35vw, 220px)' }}>
+            <div style={{ position: 'relative', width: 'var(--scan-circle)', height: 'var(--scan-circle)' }}>
             {/* Outer pulse rings */}
             {scanState === 'scanning' && (
                 <>
@@ -224,10 +224,10 @@ export default function ScanInterface() {
                 style={{
                 width: '100%',
                 maxWidth: '380px',
-                padding: '1rem',
+                padding: 'var(--scan-results-pad)',
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
-                gap: '0.625rem',
+                gap: 'var(--scan-results-gap)',
                 }}
             >
                 <p
@@ -249,7 +249,7 @@ export default function ScanInterface() {
                     style={{
                     background: `rgba(${hexToRgb(r.color)}, 0.08)`,
                     borderRadius: '0.875rem',
-                    padding: '0.625rem 0.75rem',
+                    padding: 'var(--scan-metric-pad)',
                     border: `1px solid rgba(${hexToRgb(r.color)}, 0.2)`,
                     }}
                 >
@@ -274,7 +274,7 @@ export default function ScanInterface() {
                 style={{
                 width: '100%',
                 maxWidth: '380px',
-                padding: '0.875rem 1rem',
+                padding: 'var(--scan-checklist-pad)',
                 }}
             >
                 <p
@@ -290,7 +290,7 @@ export default function ScanInterface() {
                 >
                 For accurate results
                 </p>
-                <div style={{ display: 'flex', gap: '0.625rem' }}>
+                <div style={{ display: 'flex', gap: 'var(--scan-checklist-inner-gap)' }}>
                 {checklistItems.map((item, i) => (
                     <div key={item.key} className="checklist-item-ok" style={{ textAlign: 'center' }}>
                     <span style={{ fontSize: 'clamp(1rem, 2.5vw, 1.375rem)' }}>{item.icon}</span>
@@ -333,7 +333,7 @@ export default function ScanInterface() {
         </div>
 
         {/* Bottom CTA */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', width: '100%', maxWidth: '340px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--scan-cta-gap)', width: '100%', maxWidth: '340px' }}>
             {scanState === 'done' ? (
             <>
                 <button

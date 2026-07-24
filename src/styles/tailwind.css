@@ -38,7 +38,61 @@
     --cream-200: #F5EFE0;
     --cream-300: #EDE4CC;
     --warm-brown: #8B7355;
+
+    --lsc-bottom: 13%;
+    --lsc-width: clamp(160px, 22vw, 220px);
+    --lsc-padding: 0.875rem 1rem;
+
+    --rabbit-bottom: 10%;
+    --rabbit-width: clamp(100px, 18vw, 200px);
+
+    --hero-top: 12%;
+    --hero-gap: clamp(0.6rem, 1.5vh, 1rem);
+    --hero-cta-margin: 0.25rem;
+
+    --nav-width: clamp(260px, 70vw, 340px);
+    --nav-bottom: 1rem;
+
+    --scan-pad-top: clamp(5rem, 12vh, 7rem);
+    --scan-pad-side: clamp(1rem, 4vw, 2rem);
+    --scan-pad-bottom: clamp(1.5rem, 4vh, 2.5rem);
+    --scan-circle: clamp(160px, 35vw, 220px);
+    --scan-gap: clamp(0.75rem, 2vh, 1.25rem);
+    --scan-results-pad: 1rem;
+    --scan-results-gap: 0.625rem;
+    --scan-checklist-pad: 0.875rem 1rem;
+    --scan-checklist-inner-gap: 0.625rem;
+    --scan-cta-gap: 0.75rem;
     }
+
+@media (max-height: 700px) {
+    :root {
+        --lsc-bottom: 19%;
+        --lsc-width: clamp(130px, 20vw, 200px);
+        --lsc-padding: 0.625rem 0.75rem;
+
+        --rabbit-bottom: 12%;
+        --rabbit-width: clamp(76px, 14vw, 160px);
+
+        --hero-top: 10%;
+        --hero-gap: clamp(0.35rem, 0.9vh, 0.75rem);
+        --hero-cta-margin: 0;
+
+        --nav-width: clamp(220px, 65vw, 340px);
+        --nav-bottom: 0.625rem;
+
+        --scan-pad-top: clamp(4rem, 10vh, 5.5rem);
+        --scan-pad-side: clamp(0.75rem, 3vw, 1.5rem);
+        --scan-pad-bottom: clamp(1rem, 3vh, 1.75rem);
+        --scan-circle: clamp(130px, 30vw, 190px);
+        --scan-gap: clamp(0.5rem, 1.5vh, 1rem);
+        --scan-results-pad: 0.75rem;
+        --scan-results-gap: 0.5rem;
+        --scan-checklist-pad: 0.625rem 0.75rem;
+        --scan-checklist-inner-gap: 0.5rem;
+        --scan-cta-gap: 0.5rem;
+    }
+}
 
     @layer base {
     * {
@@ -386,5 +440,26 @@
         rgba(44, 35, 20, 0.6) 100%
         );
     }
-}
 
+    @media (max-height: 700px) {
+        .btn-coral {
+            padding: 0.75rem 2rem;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+
+        .btn-primary {
+            padding: 0.75rem 2rem;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+
+        .btn-secondary {
+            padding: 0.625rem 1.5rem;
+            font-size: clamp(0.8125rem, 1.8vw, 0.9375rem);
+        }
+
+        .checklist-item-ok {
+            padding: 0.4rem 0.5rem;
+            gap: 0.25rem;
+        }
+    }
+}
