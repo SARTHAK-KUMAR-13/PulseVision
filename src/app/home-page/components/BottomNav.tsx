@@ -73,7 +73,7 @@ export default function BottomNav({ activePage }: BottomNavProps) {
             display: 'flex',
             alignItems: 'center',
             gap: '0.25rem',
-            width: 'clamp(260px, 70vw, 340px)',
+            width: 'clamp(220px, 70vw, 340px)',
             justifyContent: 'space-around',
         }}
         >

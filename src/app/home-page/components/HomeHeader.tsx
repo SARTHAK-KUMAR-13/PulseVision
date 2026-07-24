@@ -2,10 +2,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import AppLogo from '@/components/ui/AppLogo';
-
 export default function HomeHeader() {
     const [menuOpen, setMenuOpen] = useState(false);
-
     return (
         <header
         className="glass-header"
@@ -35,10 +33,9 @@ export default function HomeHeader() {
             PulseVision
             </span>
         </div>
-
         {/* Right actions */}
         <div className="flex items-center gap-2">
-            {/* Today's Tip chip */}
+            {/* Today's Tip chip — text hidden below 380px, emoji always visible */}
             <div
             style={{
                 background: 'rgba(107, 158, 120, 0.15)',
@@ -56,9 +53,8 @@ export default function HomeHeader() {
             }}
             >
             <span>🌿</span>
-            <span>Today&apos;s Tip</span>
+            <span className="hidden min-[380px]:inline">Today&apos;s Tip</span>
             </div>
-
             {/* Profile avatar */}
             <Link href="/sign-up-login-screen">
             <div
