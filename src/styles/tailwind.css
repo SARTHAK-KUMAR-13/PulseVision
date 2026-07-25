@@ -463,3 +463,10 @@
         }
     }
 }
+
+@media (min-width: 1200px) {
+    .learn-more-content {
+        transform: scale(0.70);
+        transform-origin: top center;
+    }
+}

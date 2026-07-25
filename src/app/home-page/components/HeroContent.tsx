@@ -7,7 +7,7 @@ export default function HeroContent() {
         <div
         style={{
             position: 'absolute',
-            top: 'var(--hero-top)',
+            top: '12%',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 20,
@@ -18,7 +18,7 @@ export default function HeroContent() {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 'var(--hero-gap)',
+            gap: 'clamp(0.6rem, 1.5vh, 1rem)',
         }}
         >
         {/* App name */}
@@ -89,7 +89,7 @@ export default function HeroContent() {
             flexDirection: 'column',
             alignItems: 'center',
             gap: '0.75rem',
-            marginTop: 'var(--hero-cta-margin)',
+            marginTop: '0.25rem',
             }}
         >
             <Link href="/scan-page">
@@ -99,10 +99,12 @@ export default function HeroContent() {
             </button>
             </Link>
 
+            <Link href="/learn-more">
             <button className="btn-secondary" style={{ minWidth: '160px', fontSize: 'clamp(0.8rem, 1.8vw, 0.9375rem)' }}>
-            <span>🌿</span>
-            Learn More
+                <span>🌿</span>
+                Learn More
             </button>
+            </Link>
         </div>
         </div>
     );
