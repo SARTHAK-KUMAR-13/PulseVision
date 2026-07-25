@@ -35,7 +35,7 @@ const navItems = [
         key: 'nav-tips',
         id: 'tips' as const,
         label: 'Tips',
-        href: '/',
+        href: '/health-tips',
         icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 2a7 7 0 0 1 7 7c0 3.5-2.5 6-4 7.5V18a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1.5C7.5 15 5 12.5 5 9a7 7 0 0 1 7-7z" />
