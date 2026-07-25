@@ -32,7 +32,8 @@ export default function RootLayout({
         <body className={plusJakartaSans.className} style={{ height: '100%', overflow: 'hidden', margin: 0, padding: 0 }}>
             {children}
             <Toaster
-            position="bottom-center"
+            position="top-center"
+            visibleToasts={1}
             toastOptions={{
                 style: {
                 background: 'rgba(255, 252, 245, 0.92)',
@@ -46,9 +47,7 @@ export default function RootLayout({
                 },
             }}
             />
-
-            <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fpulsevisio4657back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.19" />
-            <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2" /></body>
+        </body>
         </html>
     );
 }

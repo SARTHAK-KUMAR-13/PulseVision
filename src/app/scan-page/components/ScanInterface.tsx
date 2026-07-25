@@ -40,7 +40,10 @@ export default function ScanInterface() {
     if (scanState === 'scanning') return;
     setScanState('scanning');
     setProgress(0);
-    toast.info('Scan started 🌿', { description: 'Hold still and look at the camera' });
+    toast.info('Scan started 🌿', {
+        id: 'scan-start',
+        description: 'Hold still and look at the camera',
+    });
 
     progressRef.current = setInterval(() => {
         setProgress((prev) => {
@@ -49,7 +52,10 @@ export default function ScanInterface() {
             setScanState('processing');
             setTimeout(() => {
                 setScanState('done');
-                toast.success('Scan complete! ❤️', { description: 'Your vitals look great today.' });
+                toast.success('Scan complete! ❤️', {
+                    id: 'scan-complete',
+                    description: 'Your vitals look great today.',
+                });
             }, 1500);
             return 100;
             }
@@ -76,7 +82,7 @@ export default function ScanInterface() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: 'var(--scan-pad-top) var(--scan-pad-side) var(--scan-pad-bottom)',
+            padding: 'clamp(4.5rem, 10vh, 6.5rem) clamp(1rem, 4vw, 2rem) clamp(1.5rem, 4vh, 2.5rem)',
         }}
         >
         {/* Camera viewfinder */}
@@ -85,13 +91,13 @@ export default function ScanInterface() {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 'var(--scan-gap)',
+            gap: 'clamp(0.5rem, 1.5vh, 1rem)',
             flex: 1,
             justifyContent: 'center',
             }}
         >
             {/* Viewfinder circle */}
-            <div style={{ position: 'relative', width: 'var(--scan-circle)', height: 'var(--scan-circle)' }}>
+            <div style={{ position: 'relative', width: 'clamp(160px, 35vw, 220px)', height: 'clamp(160px, 35vw, 220px)' }}>
             {/* Outer pulse rings */}
             {scanState === 'scanning' && (
                 <>
@@ -224,10 +230,10 @@ export default function ScanInterface() {
                 style={{
                 width: '100%',
                 maxWidth: '380px',
-                padding: 'var(--scan-results-pad)',
+                padding: '0.75rem 0.875rem',
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
-                gap: 'var(--scan-results-gap)',
+                gap: '0.5rem',
                 }}
             >
                 <p
@@ -238,7 +244,7 @@ export default function ScanInterface() {
                     color: 'var(--sage-600)',
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase',
-                    marginBottom: '0.25rem',
+                    marginBottom: '0.125rem',
                 }}
                 >
                 🌿 Your Results
@@ -249,7 +255,7 @@ export default function ScanInterface() {
                     style={{
                     background: `rgba(${hexToRgb(r.color)}, 0.08)`,
                     borderRadius: '0.875rem',
-                    padding: 'var(--scan-metric-pad)',
+                    padding: '0.5rem 0.625rem',
                     border: `1px solid rgba(${hexToRgb(r.color)}, 0.2)`,
                     }}
                 >
@@ -274,7 +280,7 @@ export default function ScanInterface() {
                 style={{
                 width: '100%',
                 maxWidth: '380px',
-                padding: 'var(--scan-checklist-pad)',
+                padding: '0.75rem 0.875rem',
                 }}
             >
                 <p
@@ -284,13 +290,13 @@ export default function ScanInterface() {
                     color: 'var(--muted-foreground)',
                     letterSpacing: '0.05em',
                     textTransform: 'uppercase',
-                    marginBottom: '0.625rem',
+                    marginBottom: '0.5rem',
                     textAlign: 'center',
                 }}
                 >
                 For accurate results
                 </p>
-                <div style={{ display: 'flex', gap: 'var(--scan-checklist-inner-gap)' }}>
+                <div style={{ display: 'flex', gap: '0.625rem' }}>
                 {checklistItems.map((item, i) => (
                     <div key={item.key} className="checklist-item-ok" style={{ textAlign: 'center' }}>
                     <span style={{ fontSize: 'clamp(1rem, 2.5vw, 1.375rem)' }}>{item.icon}</span>
@@ -333,7 +339,7 @@ export default function ScanInterface() {
         </div>
 
         {/* Bottom CTA */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--scan-cta-gap)', width: '100%', maxWidth: '340px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', width: '100%', maxWidth: '340px' }}>
             {scanState === 'done' ? (
             <>
                 <button

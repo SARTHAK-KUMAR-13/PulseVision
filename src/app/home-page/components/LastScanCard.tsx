@@ -16,11 +16,11 @@ export default function LastScanCard() {
         className="glass-card fade-in-up stagger-4"
         style={{
             position: 'absolute',
-            bottom: 'var(--lsc-bottom)',
-            right: 'var(--lsc-right)',
+            bottom: '25%',
+            right: 'clamp(2rem, 8vw, 4rem)',
             zIndex: 30,
-            width: 'var(--lsc-width)',
-            padding: 'var(--lsc-padding)',
+            width: 'clamp(160px, 22vw, 220px)',
+            padding: '0.875rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             gap: '0.5rem',
